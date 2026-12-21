@@ -17,8 +17,7 @@ html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 nav{height:82px;padding:0 7vw;display:flex;align-items:center;justify-content:space-between;background:var(--paper);border-bottom:1px solid var(--rule);position:sticky;top:0;z-index:10}
-.brand{font-size:22px;font-weight:700;letter-spacing:-.8px;color:var(--pine)}
-.brand small{display:block;font-size:8px;letter-spacing:2.5px;font-weight:600;color:var(--fern);margin-top:4px}
+.brand{display:block;width:220px;line-height:0}.brand img{display:block;width:100%;height:auto}.brand small{display:none}
 .links{display:flex;gap:34px;font-size:11px;font-weight:650;letter-spacing:1.1px;color:#657367}
 .links a:hover{color:var(--pine)}
 .hero{background:var(--pine);color:var(--paper);min-height:590px;padding:105px 10vw 100px;display:grid;grid-template-columns:1.1fr .9fr;gap:7vw;align-items:center}
@@ -27,7 +26,7 @@ h1{font-size:clamp(56px,7.2vw,94px);line-height:.98;letter-spacing:-5px;font-wei
 h1 span{color:#a9bb9b}
 .hero-copy{font-size:16px;line-height:1.85;color:#d0d9ca;max-width:510px}
 .hero-link{display:inline-flex;margin-top:30px;padding:14px 0;border-bottom:1px solid #a9bb9b;color:var(--paper);font-size:10px;font-weight:700;letter-spacing:1.7px}
-.landscape{width:100%;aspect-ratio:1.05/1;position:relative;overflow:hidden;background:#304c3b;border-radius:3px}
+.landscape{width:100%;aspect-ratio:1/1;position:relative;overflow:hidden;background:#304c3b url("images/trailcomm-topo.webp") center/cover no-repeat;border-radius:3px}
 .landscape svg{width:100%;height:100%;display:block}
 .landscape-label{position:absolute;bottom:20px;left:22px;color:#e5e9dc;font-size:9px;letter-spacing:1.8px}
 main section{padding:100px 10vw}
@@ -77,7 +76,7 @@ footer strong{color:var(--paper);font-size:15px;letter-spacing:1px}
 </head>
 <body>
 <nav>
- <a class="brand" href="#">TrailComm<small>CONNECTING THE OUTDOORS</small></a>
+ <a class="brand" href="#" aria-label="TrailComm home"><img src="images/trailcomm-banner.webp" alt="TrailComm — Connecting the Outdoors"></a>
  <div class="links"><a href="#about">ABOUT</a><a href="#technology">TECHNOLOGY</a><a href="#network">NETWORK</a><a href="#development">DEVELOPMENT</a><a href="#contact">CONTACT</a></div>
 </nav>
 <header class="hero">
@@ -87,8 +86,8 @@ footer strong{color:var(--paper);font-size:15px;letter-spacing:1px}
   <p class="hero-copy">Exploring practical, affordable communication technology for hikers and outdoor groups beyond reliable mobile coverage.</p>
   <a class="hero-link" href="#about">EXPLORE THE PROJECT&nbsp; ↗</a>
  </div>
- <div class="landscape" aria-label="Abstract topographic landscape">
-  <svg viewBox="0 0 520 500" role="img" aria-hidden="true">
+ <div class="landscape" aria-label="TrailComm topographic brand artwork">
+  <svg viewBox="0 0 520 500" role="img" aria-hidden="true" style="display:none">
    <g fill="none" stroke="#9eae8c" stroke-width="1.2" opacity=".65">
     <path d="M-40 105C35 20 140 28 195 96s125 84 190 20 120-74 185-15"/><path d="M-40 120C35 35 140 43 195 111s125 84 190 20 120-74 185-15"/><path d="M-40 135C35 50 140 58 195 126s125 84 190 20 120-74 185-15"/><path d="M-40 150C35 65 140 73 195 141s125 84 190 20 120-74 185-15"/>
     <path d="M-30 365c80-75 165-70 220-5s125 85 195 20 110-75 175-25"/><path d="M-30 380c80-75 165-70 220-5s125 85 195 20 110-75 175-25"/><path d="M-30 395c80-75 165-70 220-5s125 85 195 20 110-75 175-25"/>
@@ -97,7 +96,7 @@ footer strong{color:var(--paper);font-size:15px;letter-spacing:1px}
    <path d="M45 335C115 280 135 220 210 230s95 65 155 15 75-70 120-65" fill="none" stroke="#e3e8d9" stroke-width="2" stroke-dasharray="3 9" stroke-linecap="round"/>
    <circle cx="210" cy="230" r="6" fill="#f3f2e9"/><circle cx="365" cy="245" r="6" fill="#f3f2e9"/><circle cx="485" cy="180" r="6" fill="#f3f2e9"/>
   </svg>
-  <div class="landscape-label">FIELD NETWORKS · OUTDOOR COMMUNICATION</div>
+
  </div>
 </header>
 <main>
