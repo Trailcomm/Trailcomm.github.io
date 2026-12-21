@@ -68,9 +68,9 @@ h2{font-size:clamp(36px,4vw,53px);line-height:1.08;letter-spacing:-2px;font-weig
 .dev-card small{font-size:9px;letter-spacing:1.8px;font-weight:750;color:var(--fern)}
 .dev-card h3{font-size:23px;font-weight:600;color:var(--pine);margin:22px 0 10px}
 .dev-card p{font-size:13px;line-height:1.85;color:var(--muted);margin:0}
-footer{background:var(--deep);color:#c7d1c3;padding:34px 7vw;display:flex;justify-content:space-between;gap:20px;font-size:10px;letter-spacing:.6px}
+.contact{background:var(--mist);padding:76px 10vw;display:flex;justify-content:space-between;align-items:center;gap:40px}.contact h2{margin:14px 0 10px}.contact-copy{color:var(--muted);font-size:14px;line-height:1.8}.contact-links{display:flex;flex-direction:column;gap:14px;min-width:240px}.contact-links a{font-size:12px;font-weight:700;letter-spacing:.5px;color:var(--pine);border-bottom:1px solid rgba(38,63,50,.22);padding:12px 0}.contact-links a:hover{color:var(--fern)}footer{background:var(--deep);color:#c7d1c3;padding:34px 7vw;display:flex;justify-content:space-between;gap:20px;font-size:10px;letter-spacing:.6px}
 footer strong{color:var(--paper);font-size:15px;letter-spacing:1px}
-@media(max-width:800px){nav{padding:0 6vw}.links{gap:16px;font-size:9px}.hero{grid-template-columns:1fr;padding:80px 8vw;gap:45px}.landscape{max-width:520px}.about-grid,.dev-grid{grid-template-columns:1fr;gap:28px}.tech-intro,.network-heading{display:block}.tech-intro .lead,.network-heading .lead{margin-top:22px}.features{grid-template-columns:1fr}.feature{min-height:0}.feature h3{margin-top:22px}main section{padding:76px 8vw}}
+@media(max-width:800px){.contact{padding:64px 8vw;display:block}.contact-links{margin-top:28px}nav{padding:0 6vw}.links{gap:16px;font-size:9px}.hero{grid-template-columns:1fr;padding:80px 8vw;gap:45px}.landscape{max-width:520px}.about-grid,.dev-grid{grid-template-columns:1fr;gap:28px}.tech-intro,.network-heading{display:block}.tech-intro .lead,.network-heading .lead{margin-top:22px}.features{grid-template-columns:1fr}.feature{min-height:0}.feature h3{margin-top:22px}main section{padding:76px 8vw}}
 @media(max-width:520px){nav{height:72px}.brand{font-size:19px}.links{gap:11px}.links a{font-size:8px;letter-spacing:.5px}.links a:nth-child(2){display:none}h1{letter-spacing:-3px}.map-caption{flex-direction:column}.hero{min-height:0}footer{flex-direction:column}}
 @media(prefers-reduced-motion:no-preference){.packet{animation:blink 1.8s ease-in-out infinite alternate}.packet.p2{animation-delay:.8s}@keyframes blink{from{opacity:.25}to{opacity:1}}}
 </style>
@@ -78,7 +78,7 @@ footer strong{color:var(--paper);font-size:15px;letter-spacing:1px}
 <body>
 <nav>
  <a class="brand" href="#">TrailComm<small>CONNECTING THE OUTDOORS</small></a>
- <div class="links"><a href="#about">ABOUT</a><a href="#technology">TECHNOLOGY</a><a href="#network">NETWORK</a><a href="#development">DEVELOPMENT</a></div>
+ <div class="links"><a href="#about">ABOUT</a><a href="#technology">TECHNOLOGY</a><a href="#network">NETWORK</a><a href="#development">DEVELOPMENT</a><a href="#contact">CONTACT</a></div>
 </nav>
 <header class="hero">
  <div>
@@ -135,6 +135,7 @@ footer strong{color:var(--paper);font-size:15px;letter-spacing:1px}
 <section id="development" class="development">
  <div class="dev-grid"><div><div class="section-tag">04 / Development</div><h2>Currently in development.</h2><p class="lead">TrailComm is exploring hardware options, interface ideas and the layout of a possible LoRa network. It is an early-stage project, not a finished or certified emergency communications product.</p></div><div class="dev-card"><small>CURRENT FOCUS</small><h3>Prototype research</h3><p>Working through the device interface, radio hardware and a basic multi-node demonstration before moving towards a complete handheld prototype.</p></div></div>
 </section>
+<section id="contact" class="contact"><div><div class="section-tag">05 / Get in touch</div><h2>Follow the project.</h2><p class="contact-copy">Join the community or get in touch with the TrailComm project.</p></div><div class="contact-links"><a href="https://discord.gg/T8pmeHyeFx" target="_blank" rel="noopener noreferrer">JOIN THE TRAILCOMM DISCORD ↗</a><a href="mailto:trailcommsuport@gmail.com">TRAILCOMMSUPORT@GMAIL.COM ↗</a></div></section>
 </main>
 <footer><strong>TrailComm</strong><span>CONNECTING THE OUTDOORS</span><span>Independent development project · 2026</span></footer>
 </body>
