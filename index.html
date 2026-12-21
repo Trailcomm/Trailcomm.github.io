@@ -11,7 +11,11 @@
  --pine:#263f32;--deep:#1d3028;--forest:#365743;--fern:#587653;
  --sage:#9eae8c;--mist:#dce3d3;--paper:#f3f2e9;--ink:#26372d;
  --muted:#6c796d;--rule:rgba(38,63,50,.14);--white:#fffef9;
+ color-scheme:light;
 }
+@media(prefers-color-scheme:dark){body:not([data-theme="light"]){--paper:#17251e;--ink:#e5eadf;--muted:#aeb9aa;--mist:#24382d;--white:#1d3028;--rule:rgba(220,227,211,.16);color-scheme:dark}}
+body[data-theme="dark"]{--paper:#17251e;--ink:#e5eadf;--muted:#aeb9aa;--mist:#24382d;--white:#1d3028;--rule:rgba(220,227,211,.16);color-scheme:dark}
+body[data-theme="light"]{--paper:#f3f2e9;--ink:#26372d;--muted:#6c796d;--mist:#dce3d3;--white:#fffef9;--rule:rgba(38,63,50,.14);color-scheme:light}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
@@ -20,13 +24,15 @@ nav{height:82px;padding:0 7vw;display:flex;align-items:center;justify-content:sp
 .brand{display:block;width:220px;line-height:0}.brand img{display:block;width:100%;height:auto}.brand small{display:none}
 .links{display:flex;gap:34px;font-size:11px;font-weight:650;letter-spacing:1.1px;color:#657367}
 .links a:hover{color:var(--pine)}
+.theme-toggle{border:1px solid var(--rule);background:transparent;color:var(--ink);padding:9px 12px;border-radius:99px;font:700 9px inherit;letter-spacing:1px;cursor:pointer;white-space:nowrap}
+.nav-right{display:flex;align-items:center;gap:22px}
 .hero{background:var(--pine);color:var(--paper);min-height:590px;padding:105px 10vw 100px;display:grid;grid-template-columns:1.1fr .9fr;gap:7vw;align-items:center}
 .eyebrow{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:#b9c7b2;font-weight:650}
 h1{font-size:clamp(56px,7.2vw,94px);line-height:.98;letter-spacing:-5px;font-weight:520;margin:25px 0}
 h1 span{color:#a9bb9b}
 .hero-copy{font-size:16px;line-height:1.85;color:#d0d9ca;max-width:510px}
 .hero-link{display:inline-flex;margin-top:30px;padding:14px 0;border-bottom:1px solid #a9bb9b;color:var(--paper);font-size:10px;font-weight:700;letter-spacing:1.7px}
-.landscape{width:100%;aspect-ratio:1/1;position:relative;overflow:hidden;background:#304c3b url("images/trailcomm-topo.webp") center/cover no-repeat;border-radius:3px}
+.landscape{width:100%;aspect-ratio:1/1;position:relative;overflow:hidden;background:#304c3b;border-radius:3px}.landscape img{width:100%;height:100%;object-fit:cover;display:block}.landscape:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(15,28,20,.55));pointer-events:none}
 .landscape svg{width:100%;height:100%;display:block}
 .landscape-label{position:absolute;bottom:20px;left:22px;color:#e5e9dc;font-size:9px;letter-spacing:1.8px}
 main section{padding:100px 10vw}
@@ -61,7 +67,9 @@ h2{font-size:clamp(36px,4vw,53px);line-height:1.08;letter-spacing:-2px;font-weig
 .map-sub{fill:#c2cfbb;font:10px Inter,system-ui,sans-serif;letter-spacing:.8px}
 .packet{fill:#f3f2e9;filter:drop-shadow(0 0 4px #f3f2e9)}
 .map-caption{display:flex;justify-content:space-between;gap:20px;padding:15px 18px;color:#c2cfbb;font-size:9px;letter-spacing:1.2px}
-.development{background:#e8ecdf}
+.development{background:var(--paper)}
+.photo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:52px}
+.photo-grid figure{margin:0;overflow:hidden;background:var(--mist)}.photo-grid img{display:block;width:100%;height:230px;object-fit:cover;transition:transform .5s ease}.photo-grid figure:hover img{transform:scale(1.035)}.photo-grid figcaption{padding:12px 14px;color:var(--muted);font-size:10px;letter-spacing:1px;text-transform:uppercase}
 .dev-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:8vw;align-items:center}
 .dev-card{background:var(--white);padding:34px;border-left:3px solid var(--fern)}
 .dev-card small{font-size:9px;letter-spacing:1.8px;font-weight:750;color:var(--fern)}
@@ -69,15 +77,17 @@ h2{font-size:clamp(36px,4vw,53px);line-height:1.08;letter-spacing:-2px;font-weig
 .dev-card p{font-size:13px;line-height:1.85;color:var(--muted);margin:0}
 .contact{background:var(--mist);padding:76px 10vw;display:flex;justify-content:space-between;align-items:center;gap:40px}.contact h2{margin:14px 0 10px}.contact-copy{color:var(--muted);font-size:14px;line-height:1.8}.contact-links{display:flex;flex-direction:column;gap:14px;min-width:240px}.contact-links a{font-size:12px;font-weight:700;letter-spacing:.5px;color:var(--pine);border-bottom:1px solid rgba(38,63,50,.22);padding:12px 0}.contact-links a:hover{color:var(--fern)}footer{background:var(--deep);color:#c7d1c3;padding:34px 7vw;display:flex;justify-content:space-between;gap:20px;font-size:10px;letter-spacing:.6px}
 footer strong{color:var(--paper);font-size:15px;letter-spacing:1px}
-@media(max-width:800px){.contact{padding:64px 8vw;display:block}.contact-links{margin-top:28px}nav{padding:0 6vw}.links{gap:16px;font-size:9px}.hero{grid-template-columns:1fr;padding:80px 8vw;gap:45px}.landscape{max-width:520px}.about-grid,.dev-grid{grid-template-columns:1fr;gap:28px}.tech-intro,.network-heading{display:block}.tech-intro .lead,.network-heading .lead{margin-top:22px}.features{grid-template-columns:1fr}.feature{min-height:0}.feature h3{margin-top:22px}main section{padding:76px 8vw}}
-@media(max-width:520px){nav{height:72px}.brand{font-size:19px}.links{gap:11px}.links a{font-size:8px;letter-spacing:.5px}.links a:nth-child(2){display:none}h1{letter-spacing:-3px}.map-caption{flex-direction:column}.hero{min-height:0}footer{flex-direction:column}}
+@media(prefers-color-scheme:dark){body:not([data-theme="light"]) .technology,body:not([data-theme="light"]) .contact{background:var(--mist)}body:not([data-theme="light"]) .development{background:var(--paper)}body:not([data-theme="light"]) .feature{background:var(--mist)}body:not([data-theme="light"]) .feature p{color:var(--muted)}}
+body[data-theme="dark"] .technology,body[data-theme="dark"] .contact{background:var(--mist)}body[data-theme="dark"] .development{background:var(--paper)}body[data-theme="dark"] .feature{background:var(--mist)}body[data-theme="dark"] .feature p{color:var(--muted)}
+@media(max-width:800px){.contact{padding:64px 8vw;display:block}.contact-links{margin-top:28px}nav{padding:0 6vw}.links{gap:16px;font-size:9px}.hero{grid-template-columns:1fr;padding:80px 8vw;gap:45px}.landscape{max-width:520px}.about-grid,.dev-grid{grid-template-columns:1fr;gap:28px}.tech-intro,.network-heading{display:block}.tech-intro .lead,.network-heading .lead{margin-top:22px}.features{grid-template-columns:1fr}.photo-grid{grid-template-columns:repeat(2,1fr)}.photo-grid img{height:190px}.feature{min-height:0}.feature h3{margin-top:22px}main section{padding:76px 8vw}}
+@media(max-width:520px){nav{height:72px}.brand{font-size:19px}.links{gap:11px}.links a{font-size:8px;letter-spacing:.5px}.links a:nth-child(2){display:none}h1{letter-spacing:-3px}.map-caption{flex-direction:column}.hero{min-height:0}footer{flex-direction:column}.photo-grid{grid-template-columns:1fr 1fr}.photo-grid img{height:145px}.nav-right{gap:8px}.theme-toggle{padding:8px;font-size:8px}}
 @media(prefers-reduced-motion:no-preference){.packet{animation:blink 1.8s ease-in-out infinite alternate}.packet.p2{animation-delay:.8s}@keyframes blink{from{opacity:.25}to{opacity:1}}}
 </style>
 </head>
 <body>
 <nav>
  <a class="brand" href="#" aria-label="TrailComm home"><img src="images/trailcomm-banner.webp" alt="TrailComm — Connecting the Outdoors"></a>
- <div class="links"><a href="#about">ABOUT</a><a href="#technology">TECHNOLOGY</a><a href="#network">NETWORK</a><a href="#development">DEVELOPMENT</a><a href="#contact">CONTACT</a></div>
+ <div class="nav-right"><div class="links"><a href="#about">ABOUT</a><a href="#technology">TECHNOLOGY</a><a href="#network">NETWORK</a><a href="#development">DEVELOPMENT</a><a href="#contact">CONTACT</a></div><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch colour theme">DARK / LIGHT</button></div>
 </nav>
 <header class="hero">
  <div>
@@ -86,7 +96,7 @@ footer strong{color:var(--paper);font-size:15px;letter-spacing:1px}
   <p class="hero-copy">Exploring practical, affordable communication technology for hikers and outdoor groups beyond reliable mobile coverage.</p>
   <a class="hero-link" href="#about">EXPLORE THE PROJECT&nbsp; ↗</a>
  </div>
- <div class="landscape" aria-label="TrailComm topographic brand artwork">
+ <div class="landscape"><img src="https://i.imgur.com/GPpxCV0.jpeg" alt="Outdoor landscape used as a TrailComm field reference">
   <svg viewBox="0 0 520 500" role="img" aria-hidden="true" style="display:none">
    <g fill="none" stroke="#9eae8c" stroke-width="1.2" opacity=".65">
     <path d="M-40 105C35 20 140 28 195 96s125 84 190 20 120-74 185-15"/><path d="M-40 120C35 35 140 43 195 111s125 84 190 20 120-74 185-15"/><path d="M-40 135C35 50 140 58 195 126s125 84 190 20 120-74 185-15"/><path d="M-40 150C35 65 140 73 195 141s125 84 190 20 120-74 185-15"/>
@@ -134,8 +144,15 @@ footer strong{color:var(--paper);font-size:15px;letter-spacing:1px}
 <section id="development" class="development">
  <div class="dev-grid"><div><div class="section-tag">04 / Development</div><h2>Currently in development.</h2><p class="lead">TrailComm is exploring hardware options, interface ideas and the layout of a possible LoRa network. It is an early-stage project, not a finished or certified emergency communications product.</p></div><div class="dev-card"><small>CURRENT FOCUS</small><h3>Prototype research</h3><p>Working through the device interface, radio hardware and a basic multi-node demonstration before moving towards a complete handheld prototype.</p></div></div>
 </section>
+<section class="field-photos" style="background:var(--mist);padding-top:82px;padding-bottom:82px"><div class="section-tag">FIELD ENVIRONMENTS</div><h2>Made for the outdoors.</h2><p class="lead">A look at the landscapes and hiking environments that inspire the TrailComm project.</p><div class="photo-grid"><figure><img loading="lazy" src="https://i.imgur.com/GPpxCV0.jpeg" alt="Outdoor landscape"><figcaption>Outdoor landscapes</figcaption></figure><figure><img loading="lazy" src="https://i.imgur.com/vLpgbdh.jpeg" alt="Hiking environment"><figcaption>On the trail</figcaption></figure><figure><img loading="lazy" src="https://i.imgur.com/1C6Ag6b.jpeg" alt="Australian outdoor environment"><figcaption>Remote environments</figcaption></figure><figure><img loading="lazy" src="https://i.imgur.com/Iza0NqA.jpeg" alt="Outdoor scenery"><figcaption>Field inspiration</figcaption></figure></div></section>
 <section id="contact" class="contact"><div><div class="section-tag">05 / Get in touch</div><h2>Follow the project.</h2><p class="contact-copy">Join the community or get in touch with the TrailComm project.</p></div><div class="contact-links"><a href="https://discord.gg/T8pmeHyeFx" target="_blank" rel="noopener noreferrer">JOIN THE TRAILCOMM DISCORD ↗</a><a href="mailto:trailcommsuport@gmail.com">TRAILCOMMSUPORT@GMAIL.COM ↗</a></div></section>
 </main>
 <footer><strong>TrailComm</strong><span>CONNECTING THE OUTDOORS</span><span>Independent development project · 2026</span></footer>
+<script>
+const toggle=document.getElementById("themeToggle");
+const saved=localStorage.getItem("trailcomm-theme");
+if(saved)document.body.dataset.theme=saved;
+toggle.addEventListener("click",()=>{const current=document.body.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");const next=current==="dark"?"light":"dark";document.body.dataset.theme=next;localStorage.setItem("trailcomm-theme",next)});
+</script>
 </body>
 </html>
