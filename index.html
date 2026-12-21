@@ -1,158 +1,79 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#263f32">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f3f2e9">
 <title>TrailComm — Connecting the Outdoors</title>
 <meta name="description" content="TrailComm is an independent development project exploring affordable communication technology for hikers and outdoor groups.">
 <style>
-:root{
- --pine:#263f32;--deep:#1d3028;--forest:#365743;--fern:#587653;
- --sage:#9eae8c;--mist:#dce3d3;--paper:#f3f2e9;--ink:#26372d;
- --muted:#6c796d;--rule:rgba(38,63,50,.14);--white:#fffef9;
- color-scheme:light;
-}
-@media(prefers-color-scheme:dark){body:not([data-theme="light"]){--paper:#17251e;--ink:#e5eadf;--muted:#aeb9aa;--mist:#24382d;--white:#1d3028;--rule:rgba(220,227,211,.16);color-scheme:dark}}
-body[data-theme="dark"]{--paper:#17251e;--ink:#e5eadf;--muted:#aeb9aa;--mist:#24382d;--white:#1d3028;--rule:rgba(220,227,211,.16);color-scheme:dark}
-body[data-theme="light"]{--paper:#f3f2e9;--ink:#26372d;--muted:#6c796d;--mist:#dce3d3;--white:#fffef9;--rule:rgba(38,63,50,.14);color-scheme:light}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-nav{height:82px;padding:0 7vw;display:flex;align-items:center;justify-content:space-between;background:var(--paper);border-bottom:1px solid var(--rule);position:sticky;top:0;z-index:10}
-.brand{display:block;width:220px;line-height:0}.brand img{display:block;width:100%;height:auto}.brand small{display:none}
-.links{display:flex;gap:34px;font-size:11px;font-weight:650;letter-spacing:1.1px;color:#657367}
-.links a:hover{color:var(--pine)}
-.theme-toggle{border:1px solid var(--rule);background:transparent;color:var(--ink);padding:9px 12px;border-radius:99px;font:700 9px inherit;letter-spacing:1px;cursor:pointer;white-space:nowrap}
-.nav-right{display:flex;align-items:center;gap:22px}
-.hero{background:var(--pine);color:var(--paper);min-height:590px;padding:105px 10vw 100px;display:grid;grid-template-columns:1.1fr .9fr;gap:7vw;align-items:center}
-.eyebrow{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:#b9c7b2;font-weight:650}
-h1{font-size:clamp(56px,7.2vw,94px);line-height:.98;letter-spacing:-5px;font-weight:520;margin:25px 0}
-h1 span{color:#a9bb9b}
-.hero-copy{font-size:16px;line-height:1.85;color:#d0d9ca;max-width:510px}
-.hero-link{display:inline-flex;margin-top:30px;padding:14px 0;border-bottom:1px solid #a9bb9b;color:var(--paper);font-size:10px;font-weight:700;letter-spacing:1.7px}
-.landscape{width:100%;aspect-ratio:1/1;position:relative;overflow:hidden;background:#304c3b;border-radius:3px}.landscape img{width:100%;height:100%;object-fit:cover;display:block}.landscape:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(15,28,20,.55));pointer-events:none}
-.landscape svg{width:100%;height:100%;display:block}
-.landscape-label{position:absolute;bottom:20px;left:22px;color:#e5e9dc;font-size:9px;letter-spacing:1.8px}
-main section{padding:100px 10vw}
-.section-tag{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--fern);font-weight:700}
-h2{font-size:clamp(36px,4vw,53px);line-height:1.08;letter-spacing:-2px;font-weight:520;margin:20px 0 22px;color:var(--pine)}
-.lead{max-width:700px;color:var(--muted);font-size:16px;line-height:1.9;margin:0}
-.about{background:var(--paper)}
-.about-grid{display:grid;grid-template-columns:.7fr 1.3fr;gap:8vw;align-items:start}
-.about-grid h2{margin-top:0}
-.technology{background:var(--mist)}
-.tech-intro{display:flex;justify-content:space-between;gap:40px;align-items:end}
-.tech-intro .lead{max-width:450px}
-.features{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(38,63,50,.16);margin-top:52px;border:1px solid rgba(38,63,50,.16)}
-.feature{background:var(--mist);padding:28px 26px 32px;min-height:205px}
-.feature-num{font-size:10px;letter-spacing:1.5px;color:var(--fern);font-weight:700}
-.feature h3{font-size:20px;font-weight:600;letter-spacing:-.5px;color:var(--pine);margin:35px 0 10px}
-.feature p{font-size:13px;line-height:1.8;color:#68766a;margin:0}
-.network{background:var(--forest);color:var(--paper)}
-.network .section-tag{color:#bdcbb1}
-.network h2{color:var(--paper)}
-.network .lead{color:#d1dbce}
-.network-heading{display:flex;justify-content:space-between;align-items:end;gap:40px}
-.network-heading .lead{max-width:450px}
-.map{margin-top:48px;background:#294535;border:1px solid rgba(243,242,233,.17);overflow:hidden}
-.map svg{display:block;width:100%;height:auto}
-.contour{fill:none;stroke:#9eae8c;stroke-width:1;opacity:.28}
-.trail{fill:none;stroke:#e2e5d7;stroke-width:2.5;stroke-dasharray:3 9;stroke-linecap:round;opacity:.7}
-.linkline{fill:none;stroke:#b9c9a9;stroke-width:1.5;stroke-dasharray:5 7;opacity:.7}
-.node{fill:#294535;stroke:#f3f2e9;stroke-width:2}
-.node-core{fill:#f3f2e9}
-.map-label{fill:#f3f2e9;font:700 12px Inter,system-ui,sans-serif;letter-spacing:1px}
-.map-sub{fill:#c2cfbb;font:10px Inter,system-ui,sans-serif;letter-spacing:.8px}
-.packet{fill:#f3f2e9;filter:drop-shadow(0 0 4px #f3f2e9)}
-.map-caption{display:flex;justify-content:space-between;gap:20px;padding:15px 18px;color:#c2cfbb;font-size:9px;letter-spacing:1.2px}
-.development{background:var(--paper)}
-.photo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:52px}
-.photo-grid figure{margin:0;overflow:hidden;background:var(--mist)}.photo-grid img{display:block;width:100%;height:230px;object-fit:cover;transition:transform .5s ease}.photo-grid figure:hover img{transform:scale(1.035)}.photo-grid figcaption{padding:12px 14px;color:var(--muted);font-size:10px;letter-spacing:1px;text-transform:uppercase}
-.dev-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:8vw;align-items:center}
-.dev-card{background:var(--white);padding:34px;border-left:3px solid var(--fern)}
-.dev-card small{font-size:9px;letter-spacing:1.8px;font-weight:750;color:var(--fern)}
-.dev-card h3{font-size:23px;font-weight:600;color:var(--pine);margin:22px 0 10px}
-.dev-card p{font-size:13px;line-height:1.85;color:var(--muted);margin:0}
-.contact{background:var(--mist);padding:76px 10vw;display:flex;justify-content:space-between;align-items:center;gap:40px}.contact h2{margin:14px 0 10px}.contact-copy{color:var(--muted);font-size:14px;line-height:1.8}.contact-links{display:flex;flex-direction:column;gap:14px;min-width:240px}.contact-links a{font-size:12px;font-weight:700;letter-spacing:.5px;color:var(--pine);border-bottom:1px solid rgba(38,63,50,.22);padding:12px 0}.contact-links a:hover{color:var(--fern)}footer{background:var(--deep);color:#c7d1c3;padding:34px 7vw;display:flex;justify-content:space-between;gap:20px;font-size:10px;letter-spacing:.6px}
-footer strong{color:var(--paper);font-size:15px;letter-spacing:1px}
-@media(prefers-color-scheme:dark){body:not([data-theme="light"]) .technology,body:not([data-theme="light"]) .contact{background:var(--mist)}body:not([data-theme="light"]) .development{background:var(--paper)}body:not([data-theme="light"]) .feature{background:var(--mist)}body:not([data-theme="light"]) .feature p{color:var(--muted)}}
-body[data-theme="dark"] .technology,body[data-theme="dark"] .contact{background:var(--mist)}body[data-theme="dark"] .development{background:var(--paper)}body[data-theme="dark"] .feature{background:var(--mist)}body[data-theme="dark"] .feature p{color:var(--muted)}
-@media(max-width:800px){.contact{padding:64px 8vw;display:block}.contact-links{margin-top:28px}nav{padding:0 6vw}.links{gap:16px;font-size:9px}.hero{grid-template-columns:1fr;padding:80px 8vw;gap:45px}.landscape{max-width:520px}.about-grid,.dev-grid{grid-template-columns:1fr;gap:28px}.tech-intro,.network-heading{display:block}.tech-intro .lead,.network-heading .lead{margin-top:22px}.features{grid-template-columns:1fr}.photo-grid{grid-template-columns:repeat(2,1fr)}.photo-grid img{height:190px}.feature{min-height:0}.feature h3{margin-top:22px}main section{padding:76px 8vw}}
-@media(max-width:520px){nav{height:72px}.brand{font-size:19px}.links{gap:11px}.links a{font-size:8px;letter-spacing:.5px}.links a:nth-child(2){display:none}h1{letter-spacing:-3px}.map-caption{flex-direction:column}.hero{min-height:0}footer{flex-direction:column}.photo-grid{grid-template-columns:1fr 1fr}.photo-grid img{height:145px}.nav-right{gap:8px}.theme-toggle{padding:8px;font-size:8px}}
-@media(prefers-reduced-motion:no-preference){.packet{animation:blink 1.8s ease-in-out infinite alternate}.packet.p2{animation-delay:.8s}@keyframes blink{from{opacity:.25}to{opacity:1}}}
+:root{color-scheme:light;--bg:#f4f3eb;--surface:#e8ecdf;--card:#fffef9;--ink:#23382c;--muted:#657568;--line:rgba(35,56,44,.13);--green:#31583a;--green2:#496b4c;--accent:#a9bd98;--shadow:0 22px 70px rgba(24,43,31,.10)}
+body[data-theme="dark"]{color-scheme:dark;--bg:#111c16;--surface:#1a2a20;--card:#203329;--ink:#edf1e8;--muted:#b0bcae;--line:rgba(226,235,220,.13);--green:#1a3023;--green2:#294b34;--accent:#b6cba5;--shadow:0 22px 70px rgba(0,0,0,.25)}
+@media(prefers-color-scheme:dark){body:not([data-theme="light"]){color-scheme:dark;--bg:#111c16;--surface:#1a2a20;--card:#203329;--ink:#edf1e8;--muted:#b0bcae;--line:rgba(226,235,220,.13);--green:#1a3023;--green2:#294b34;--accent:#b6cba5;--shadow:0 22px 70px rgba(0,0,0,.25)}}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;transition:background .35s,color .35s}a{color:inherit;text-decoration:none}button{font:inherit}
+header.site-nav{height:78px;position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:0 7vw;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.wordmark{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-1px;font-size:22px}.mark{width:30px;height:30px;border:1.5px solid var(--green2);border-radius:50%;position:relative}.mark:before,.mark:after{content:"";position:absolute;border:1px solid var(--green2);border-radius:50%;inset:5px -3px}.mark:after{inset:-3px 5px}
+.nav-right{display:flex;align-items:center;gap:30px}.nav-links{display:flex;gap:28px}.nav-links a{font-size:10px;font-weight:750;letter-spacing:1.25px;color:var(--muted);transition:color .2s}.nav-links a:hover{color:var(--ink)}
+.theme-toggle{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 14px;border-radius:99px;font-size:10px;font-weight:750;letter-spacing:.8px;cursor:pointer;transition:transform .2s,background .3s}.theme-toggle:hover{transform:translateY(-2px)}
+.hero{position:relative;min-height:650px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:6vw;padding:90px 10vw;background:var(--green);color:#f4f3eb;overflow:hidden}.hero:before{content:"";position:absolute;width:650px;height:650px;border:1px solid rgba(222,235,214,.10);border-radius:50%;right:-180px;top:-270px;box-shadow:0 0 0 45px rgba(222,235,214,.035),0 0 0 90px rgba(222,235,214,.025)}
+.kicker{font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:#c0d0b7;font-weight:750}.hero h1{font-size:clamp(58px,7.3vw,100px);line-height:.94;letter-spacing:-6px;font-weight:560;margin:25px 0}.hero h1 em{font-style:normal;color:#b8cba8}.hero p{font-size:16px;line-height:1.9;color:#d6e0d1;max-width:490px}.cta-row{display:flex;align-items:center;gap:24px;margin-top:32px}.button{display:inline-flex;align-items:center;gap:12px;padding:15px 20px;background:#e9eee2;color:#21382a;border-radius:4px;font-size:10px;font-weight:800;letter-spacing:1.2px;transition:transform .25s,box-shadow .25s}.button:hover{transform:translateY(-3px);box-shadow:0 12px 30px #10251955}.text-link{font-size:10px;font-weight:750;letter-spacing:1.2px;color:#e8eee2;border-bottom:1px solid #a8b99b;padding:12px 0}
+.hero-photo{position:relative;z-index:1;height:430px;border-radius:8px;overflow:hidden;box-shadow:0 25px 70px #0a1a1066}.hero-photo img{width:100%;height:100%;object-fit:cover;display:block}.photo-credit{position:absolute;bottom:18px;left:20px;font-size:9px;letter-spacing:1.6px;text-transform:uppercase;color:white;text-shadow:0 1px 8px #000}
+section{padding:105px 10vw}.section-label{font-size:10px;letter-spacing:2.2px;text-transform:uppercase;font-weight:800;color:var(--green2)}h2{font-size:clamp(38px,4.5vw,60px);line-height:1.02;letter-spacing:-3px;font-weight:570;margin:20px 0 24px;color:var(--ink)}.intro{font-size:16px;line-height:1.9;color:var(--muted);max-width:720px}
+.about-layout{display:grid;grid-template-columns:.75fr 1.25fr;gap:8vw}.about-layout h2{margin-top:0}
+.tech{background:var(--surface)}.tech-head,.network-head{display:flex;justify-content:space-between;align-items:end;gap:5vw}.tech-head .intro,.network-head .intro{max-width:440px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:52px}.card{padding:30px;background:var(--card);border:1px solid var(--line);border-radius:7px;min-height:220px;transition:transform .3s,box-shadow .3s,border-color .3s}.card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:transparent}.card-num{font-size:10px;letter-spacing:1.5px;color:var(--green2);font-weight:800}.card h3{font-size:21px;letter-spacing:-.7px;margin:42px 0 12px}.card p{font-size:13px;line-height:1.8;color:var(--muted);margin:0}
+.network{background:var(--green);color:#f4f3eb}.network .section-label{color:#c0d0b7}.network h2{color:#f4f3eb}.network .intro{color:#d2ddce}.map-shell{margin-top:50px;border:1px solid #dce8d433;border-radius:8px;overflow:hidden;background:#203d2b;box-shadow:0 24px 70px #10251933}.map-shell svg{display:block;width:100%;height:auto}.map-meta{display:flex;justify-content:space-between;padding:16px 20px;color:#c5d3bd;font-size:9px;letter-spacing:1.2px;border-top:1px solid #dce8d422}
+.contour{fill:none;stroke:#b4c7a7;stroke-width:1;opacity:.28}.trail{fill:none;stroke:#e8ecdf;stroke-width:2.5;stroke-dasharray:3 9;stroke-linecap:round;opacity:.8}.signal{fill:none;stroke:#c1d5b1;stroke-width:1.5;stroke-dasharray:5 8;opacity:.8}.map-node{fill:#203d2b;stroke:#f3f2e9;stroke-width:2}.map-dot{fill:#f3f2e9}.map-title{fill:#f3f2e9;font:750 12px Inter,system-ui,sans-serif;letter-spacing:1px}.map-small{fill:#c4d2bc;font:10px Inter,system-ui,sans-serif;letter-spacing:.8px}.packet{fill:#fff;filter:drop-shadow(0 0 5px #fff)}
+.gallery{background:var(--surface)}.gallery-head{display:flex;justify-content:space-between;align-items:end;gap:40px}.gallery-head .intro{max-width:440px}.photo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:45px}.photo-grid figure{margin:0;overflow:hidden;border-radius:6px;background:var(--card);border:1px solid var(--line)}.photo-grid img{display:block;width:100%;height:260px;object-fit:cover;transition:transform .65s cubic-bezier(.2,.7,.2,1)}.photo-grid figure:hover img{transform:scale(1.06)}.photo-grid figcaption{padding:14px 15px;color:var(--muted);font-size:9px;letter-spacing:1.3px;text-transform:uppercase}
+.development{background:var(--bg)}.dev-layout{display:grid;grid-template-columns:1.1fr .9fr;gap:8vw;align-items:center}.dev-card{padding:38px;background:var(--card);border:1px solid var(--line);border-radius:7px;box-shadow:var(--shadow)}.dev-card small{font-size:9px;letter-spacing:1.7px;font-weight:800;color:var(--green2)}.dev-card h3{font-size:25px;letter-spacing:-1px;margin:22px 0 12px}.dev-card p{font-size:13px;line-height:1.9;color:var(--muted);margin:0}
+.contact{background:var(--surface);display:flex;justify-content:space-between;align-items:center;gap:50px}.contact h2{margin-bottom:12px}.contact-copy{color:var(--muted);font-size:14px;line-height:1.8}.contact-links{min-width:270px;display:flex;flex-direction:column;gap:8px}.contact-links a{padding:15px 0;border-bottom:1px solid var(--line);font-size:11px;font-weight:800;letter-spacing:.6px;transition:padding .2s,color .2s}.contact-links a:hover{padding-left:8px;color:var(--green2)}
+footer{background:#14251b;color:#c5d1c0;padding:34px 7vw;display:flex;justify-content:space-between;align-items:center;gap:20px;font-size:10px;letter-spacing:.8px}footer strong{font-size:17px;color:#f4f3eb;letter-spacing:-.4px}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}.reveal.visible{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+@media(max-width:900px){header.site-nav{padding:0 5vw}.nav-links{gap:14px}.nav-links a{font-size:9px}.nav-right{gap:14px}.hero{padding:80px 7vw;gap:4vw}.hero-photo{height:350px}.photo-grid{grid-template-columns:repeat(2,1fr)}.photo-grid img{height:230px}section{padding:82px 7vw}}
+@media(max-width:650px){header.site-nav{height:70px}.wordmark{font-size:20px}.nav-links{display:none}.hero{grid-template-columns:1fr;padding:76px 7vw 65px;min-height:0}.hero h1{font-size:68px;letter-spacing:-4px}.hero-photo{height:310px}.about-layout,.dev-layout{grid-template-columns:1fr;gap:28px}.tech-head,.network-head,.gallery-head{display:block}.tech-head .intro,.network-head .intro,.gallery-head .intro{margin-top:20px}.cards{grid-template-columns:1fr;gap:12px}.card{min-height:0}.card h3{margin-top:24px}.contact{display:block}.contact-links{margin-top:28px}.map-meta{flex-direction:column;gap:8px}.photo-grid{gap:9px}.photo-grid img{height:175px}footer{align-items:flex-start;flex-direction:column}}
 </style>
 </head>
 <body>
-<nav>
- <a class="brand" href="#" aria-label="TrailComm home"><img src="images/trailcomm-banner.webp" alt="TrailComm — Connecting the Outdoors"></a>
- <div class="nav-right"><div class="links"><a href="#about">ABOUT</a><a href="#technology">TECHNOLOGY</a><a href="#network">NETWORK</a><a href="#development">DEVELOPMENT</a><a href="#contact">CONTACT</a></div><button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch colour theme">DARK / LIGHT</button></div>
-</nav>
-<header class="hero">
- <div>
-  <div class="eyebrow">Independent outdoor technology project</div>
-  <h1>Connection<br>for the <span>trail.</span></h1>
-  <p class="hero-copy">Exploring practical, affordable communication technology for hikers and outdoor groups beyond reliable mobile coverage.</p>
-  <a class="hero-link" href="#about">EXPLORE THE PROJECT&nbsp; ↗</a>
- </div>
- <div class="landscape"><img src="https://i.imgur.com/GPpxCV0.jpeg" alt="Outdoor landscape used as a TrailComm field reference">
-  <svg viewBox="0 0 520 500" role="img" aria-hidden="true" style="display:none">
-   <g fill="none" stroke="#9eae8c" stroke-width="1.2" opacity=".65">
-    <path d="M-40 105C35 20 140 28 195 96s125 84 190 20 120-74 185-15"/><path d="M-40 120C35 35 140 43 195 111s125 84 190 20 120-74 185-15"/><path d="M-40 135C35 50 140 58 195 126s125 84 190 20 120-74 185-15"/><path d="M-40 150C35 65 140 73 195 141s125 84 190 20 120-74 185-15"/>
-    <path d="M-30 365c80-75 165-70 220-5s125 85 195 20 110-75 175-25"/><path d="M-30 380c80-75 165-70 220-5s125 85 195 20 110-75 175-25"/><path d="M-30 395c80-75 165-70 220-5s125 85 195 20 110-75 175-25"/>
-    <path d="M110 -20c-30 90 20 135 80 180s70 120 30 200"/><path d="M130 -20c-30 90 20 135 80 180s70 120 30 200"/><path d="M150 -20c-30 90 20 135 80 180s70 120 30 200"/>
-   </g>
-   <path d="M45 335C115 280 135 220 210 230s95 65 155 15 75-70 120-65" fill="none" stroke="#e3e8d9" stroke-width="2" stroke-dasharray="3 9" stroke-linecap="round"/>
-   <circle cx="210" cy="230" r="6" fill="#f3f2e9"/><circle cx="365" cy="245" r="6" fill="#f3f2e9"/><circle cx="485" cy="180" r="6" fill="#f3f2e9"/>
-  </svg>
-
- </div>
+<header class="site-nav">
+<a class="wordmark" href="#" aria-label="TrailComm home"><span class="mark" aria-hidden="true"></span><span>TrailComm</span></a>
+<div class="nav-right"><nav class="nav-links" aria-label="Main navigation"><a href="#about">ABOUT</a><a href="#technology">TECHNOLOGY</a><a href="#network">NETWORK</a><a href="#field">FIELD</a><a href="#contact">CONTACT</a></nav><button class="theme-toggle" id="themeToggle" type="button">◐ &nbsp; THEME</button></div>
 </header>
 <main>
-<section id="about" class="about">
- <div class="about-grid"><div class="section-tag">01 / The project</div><div><h2>Designed for<br>being out there.</h2><p class="lead">TrailComm is an independent development project investigating practical, lower-cost ways for people to communicate in outdoor environments. The focus is on simple devices and network infrastructure that could support hikers and groups when ordinary mobile coverage is limited.</p></div></div>
+<section class="hero">
+<div class="hero-copy-block"><div class="kicker">Independent outdoor technology project</div><h1>Connection<br>for the <em>trail.</em></h1><p>Exploring practical, affordable communication technology for hikers and outdoor groups beyond reliable mobile coverage.</p><div class="cta-row"><a class="button" href="#about">EXPLORE THE PROJECT <span>↗</span></a><a class="text-link" href="#network">SEE THE NETWORK</a></div></div>
+<div class="hero-photo"><img src="https://i.imgur.com/GPpxCV0.jpeg" alt="Outdoor landscape that inspires the TrailComm project"><div class="photo-credit">Built around the outdoors</div></div>
 </section>
-<section id="technology" class="technology">
- <div class="section-tag">02 / Technology</div>
- <div class="tech-intro"><h2>Simple by design.</h2><p class="lead">A low-power radio network concept: handheld devices, relay points and a gateway working together to pass messages across terrain.</p></div>
- <div class="features">
-  <article class="feature"><div class="feature-num">01 — RADIO</div><h3>LoRa communication</h3><p>Exploring long-range, low-power radio links for messages and status updates in outdoor areas.</p></article>
-  <article class="feature"><div class="feature-num">02 — NETWORK</div><h3>Relay nodes</h3><p>Investigating elevated relay locations that could help messages travel across varied terrain.</p></article>
-  <article class="feature"><div class="feature-num">03 — FIELD USE</div><h3>Hiker check-ins</h3><p>Developing concepts for scheduled check-ins and overdue notifications.</p></article>
- </div>
-</section>
-<section id="network" class="network">
- <div class="network-heading"><div><div class="section-tag">03 / Network concept</div><h2>Across the landscape.</h2></div><p class="lead">An illustrative view of how hiker devices could pass messages through a hilltop repeater to a gateway near a trail access point.</p></div>
- <div class="map">
-  <svg viewBox="0 0 1000 450" role="img" aria-label="Illustrative map showing hiker nodes connecting through a hilltop repeater to a gateway">
-   <defs><path id="route1" d="M140 315 Q310 100 500 205 T850 140"/><path id="route2" d="M140 315 Q330 390 500 205 T850 140"/></defs>
-   <g class="contour"><path d="M-20 70Q130 0 250 70T500 60T760 65T1020 20"/><path d="M-20 88Q130 18 250 88T500 78T760 83T1020 38"/><path d="M-20 106Q130 36 250 106T500 96T760 101T1020 56"/><path d="M-20 124Q130 54 250 124T500 114T760 119T1020 74"/><path d="M-20 370Q120 290 250 365T510 350T780 370T1020 300"/><path d="M-20 388Q120 308 250 383T510 368T780 388T1020 318"/><path d="M-20 406Q120 326 250 401T510 386T780 406T1020 336"/><path d="M320 -20Q250 100 350 180T330 340T430 470"/><path d="M340 -20Q270 100 370 180T350 340T450 470"/></g>
-   <path class="trail" d="M55 365C170 300 215 250 300 275S430 330 500 255 650 120 760 175 875 200 940 95"/>
-   <path class="linkline" d="M140 315Q315 105 500 205T850 140"/><path class="linkline" d="M500 205Q675 335 850 140"/>
-   <g transform="translate(140 315)"><circle class="node" r="21"/><circle class="node-core" r="4"/><text class="map-label" x="-40" y="48">HIKER NODE</text><text class="map-sub" x="-40" y="64">HANDHELD DEVICE</text></g>
-   <g transform="translate(500 205)"><circle class="node" r="25"/><circle class="node-core" r="4"/><path d="M0 -15V13M-10 13H10M-7 6L0 -15 7 6" stroke="#f3f2e9" fill="none" stroke-width="1.5"/><text class="map-label" x="-51" y="54">REPEATER</text><text class="map-sub" x="-51" y="70">HILLTOP RELAY</text></g>
-   <g transform="translate(850 140)"><circle class="node" r="22"/><circle class="node-core" r="4"/><path d="M-12 7H12V14H-12ZM0 -3V-15M-8 -10Q0 -20 8 -10" stroke="#f3f2e9" fill="none" stroke-width="1.5"/><text class="map-label" x="-39" y="49">GATEWAY</text><text class="map-sub" x="-39" y="65">TRAIL ACCESS</text></g>
-   <g transform="translate(285 370)"><circle class="node" r="14"/><circle class="node-core" r="3"/><text class="map-sub" x="-32" y="30">HIKER NODE</text></g>
-   <g transform="translate(710 285)"><circle class="node" r="14"/><circle class="node-core" r="3"/><text class="map-sub" x="-32" y="30">HIKER NODE</text></g>
-   <circle class="packet" r="4"><animateMotion dur="5s" repeatCount="indefinite"><mpath href="#route1"/></animateMotion></circle><circle class="packet p2" r="4"><animateMotion dur="5.8s" begin="1.5s" repeatCount="indefinite"><mpath href="#route2"/></animateMotion></circle>
-   <text class="map-sub" x="30" y="32">ILLUSTRATIVE TERRAIN · NOT A REAL LOCATION</text>
-  </svg>
-  <div class="map-caption"><span>CONCEPTUAL MESSAGE ROUTING</span><span>NOT LIVE DATA · RANGE DEPENDS ON TERRAIN AND CONDITIONS</span></div>
- </div>
-</section>
-<section id="development" class="development">
- <div class="dev-grid"><div><div class="section-tag">04 / Development</div><h2>Currently in development.</h2><p class="lead">TrailComm is exploring hardware options, interface ideas and the layout of a possible LoRa network. It is an early-stage project, not a finished or certified emergency communications product.</p></div><div class="dev-card"><small>CURRENT FOCUS</small><h3>Prototype research</h3><p>Working through the device interface, radio hardware and a basic multi-node demonstration before moving towards a complete handheld prototype.</p></div></div>
-</section>
-<section class="field-photos" style="background:var(--mist);padding-top:82px;padding-bottom:82px"><div class="section-tag">FIELD ENVIRONMENTS</div><h2>Made for the outdoors.</h2><p class="lead">A look at the landscapes and hiking environments that inspire the TrailComm project.</p><div class="photo-grid"><figure><img loading="lazy" src="https://i.imgur.com/GPpxCV0.jpeg" alt="Outdoor landscape"><figcaption>Outdoor landscapes</figcaption></figure><figure><img loading="lazy" src="https://i.imgur.com/vLpgbdh.jpeg" alt="Hiking environment"><figcaption>On the trail</figcaption></figure><figure><img loading="lazy" src="https://i.imgur.com/1C6Ag6b.jpeg" alt="Australian outdoor environment"><figcaption>Remote environments</figcaption></figure><figure><img loading="lazy" src="https://i.imgur.com/Iza0NqA.jpeg" alt="Outdoor scenery"><figcaption>Field inspiration</figcaption></figure></div></section>
-<section id="contact" class="contact"><div><div class="section-tag">05 / Get in touch</div><h2>Follow the project.</h2><p class="contact-copy">Join the community or get in touch with the TrailComm project.</p></div><div class="contact-links"><a href="https://discord.gg/T8pmeHyeFx" target="_blank" rel="noopener noreferrer">JOIN THE TRAILCOMM DISCORD ↗</a><a href="mailto:trailcommsuport@gmail.com">TRAILCOMMSUPORT@GMAIL.COM ↗</a></div></section>
+<section id="about" class="about reveal"><div class="about-layout"><div class="section-label">01 / The project</div><div><h2>Designed for<br>being out there.</h2><p class="intro">TrailComm is an independent development project investigating practical, lower-cost ways for people to communicate in outdoor environments. The focus is on simple devices and network infrastructure that could support hikers and groups when ordinary mobile coverage is limited.</p></div></div></section>
+<section id="technology" class="tech reveal"><div class="section-label">02 / Technology</div><div class="tech-head"><h2>Simple by design.</h2><p class="intro">A low-power radio network concept: handheld devices, relay points and a gateway working together to pass messages across terrain.</p></div><div class="cards">
+<article class="card"><div class="card-num">01 — RADIO</div><h3>LoRa communication</h3><p>Exploring long-range, low-power radio links for messages and status updates in outdoor areas.</p></article>
+<article class="card"><div class="card-num">02 — NETWORK</div><h3>Relay nodes</h3><p>Investigating elevated relay locations that could help messages travel across varied terrain.</p></article>
+<article class="card"><div class="card-num">03 — FIELD USE</div><h3>Hiker check-ins</h3><p>Developing concepts for scheduled check-ins and overdue notifications.</p></article>
+</div></section>
+<section id="network" class="network reveal"><div class="network-head"><div><div class="section-label">03 / Network concept</div><h2>Across the landscape.</h2></div><p class="intro">An illustrative view of how hiker devices could pass messages through a hilltop repeater to a gateway near a trail access point.</p></div>
+<div class="map-shell"><svg viewBox="0 0 1000 450" role="img" aria-label="Illustrative map showing hiker nodes connecting through a hilltop repeater to a gateway"><defs><path id="route1" d="M140 315 Q310 100 500 205 T850 140"/><path id="route2" d="M140 315 Q330 390 500 205 T850 140"/></defs>
+<g class="contour"><path d="M-20 70Q130 0 250 70T500 60T760 65T1020 20"/><path d="M-20 88Q130 18 250 88T500 78T760 83T1020 38"/><path d="M-20 106Q130 36 250 106T500 96T760 101T1020 56"/><path d="M-20 124Q130 54 250 124T500 114T760 119T1020 74"/><path d="M-20 370Q120 290 250 365T510 350T780 370T1020 300"/><path d="M-20 388Q120 308 250 383T510 368T780 388T1020 318"/><path d="M-20 406Q120 326 250 401T510 386T780 406T1020 336"/><path d="M320 -20Q250 100 350 180T330 340T430 470"/><path d="M340 -20Q270 100 370 180T350 340T450 470"/></g>
+<path class="trail" d="M55 365C170 300 215 250 300 275S430 330 500 255 650 120 760 175 875 200 940 95"/><path class="signal" d="M140 315Q315 105 500 205T850 140"/><path class="signal" d="M500 205Q675 335 850 140"/>
+<g transform="translate(140 315)"><circle class="map-node" r="21"/><circle class="map-dot" r="4"/><text class="map-title" x="-40" y="48">HIKER NODE</text><text class="map-small" x="-40" y="64">HANDHELD DEVICE</text></g>
+<g transform="translate(500 205)"><circle class="map-node" r="25"/><circle class="map-dot" r="4"/><path d="M0 -15V13M-10 13H10M-7 6L0 -15 7 6" stroke="#f3f2e9" fill="none" stroke-width="1.5"/><text class="map-title" x="-51" y="54">REPEATER</text><text class="map-small" x="-51" y="70">HILLTOP RELAY</text></g>
+<g transform="translate(850 140)"><circle class="map-node" r="22"/><circle class="map-dot" r="4"/><path d="M-12 7H12V14H-12ZM0 -3V-15M-8 -10Q0 -20 8 -10" stroke="#f3f2e9" fill="none" stroke-width="1.5"/><text class="map-title" x="-39" y="49">GATEWAY</text><text class="map-small" x="-39" y="65">TRAIL ACCESS</text></g>
+<g transform="translate(285 370)"><circle class="map-node" r="14"/><circle class="map-dot" r="3"/><text class="map-small" x="-32" y="30">HIKER NODE</text></g><g transform="translate(710 285)"><circle class="map-node" r="14"/><circle class="map-dot" r="3"/><text class="map-small" x="-32" y="30">HIKER NODE</text></g>
+<circle class="packet" r="4"><animateMotion dur="5s" repeatCount="indefinite"><mpath href="#route1"/></animateMotion></circle><circle class="packet" r="4"><animateMotion dur="5.8s" begin="1.5s" repeatCount="indefinite"><mpath href="#route2"/></animateMotion></circle><text class="map-small" x="30" y="32">ILLUSTRATIVE TERRAIN · NOT A REAL LOCATION</text></svg><div class="map-meta"><span>CONCEPTUAL MESSAGE ROUTING</span><span>NOT LIVE DATA · RANGE DEPENDS ON TERRAIN AND CONDITIONS</span></div></div></section>
+<section id="field" class="gallery reveal"><div class="section-label">04 / Field environments</div><div class="gallery-head"><h2>Made for the outdoors.</h2><p class="intro">Landscapes and hiking environments that inspire the TrailComm project.</p></div><div class="photo-grid">
+<figure><img loading="lazy" src="https://i.imgur.com/GPpxCV0.jpeg" alt="Outdoor landscape"><figcaption>Open landscapes</figcaption></figure>
+<figure><img loading="lazy" src="https://i.imgur.com/vLpgbdh.jpeg" alt="Hiking environment"><figcaption>On the trail</figcaption></figure>
+<figure><img loading="lazy" src="https://i.imgur.com/1C6Ag6b.jpeg" alt="Outdoor environment"><figcaption>Remote environments</figcaption></figure>
+<figure><img loading="lazy" src="https://i.imgur.com/Iza0NqA.jpeg" alt="Outdoor scenery"><figcaption>Field inspiration</figcaption></figure>
+</div></section>
+<section id="development" class="development reveal"><div class="dev-layout"><div><div class="section-label">05 / Development</div><h2>Currently in development.</h2><p class="intro">TrailComm is exploring hardware options, interface ideas and the layout of a possible LoRa network. It is an early-stage project, not a finished or certified emergency communications product.</p></div><div class="dev-card"><small>CURRENT FOCUS</small><h3>Prototype research</h3><p>Working through the device interface, radio hardware and a basic multi-node demonstration before moving towards a complete handheld prototype.</p></div></div></section>
+<section id="contact" class="contact reveal"><div><div class="section-label">06 / Get in touch</div><h2>Follow the project.</h2><p class="contact-copy">Join the community or get in touch with the TrailComm project.</p></div><div class="contact-links"><a href="https://discord.gg/T8pmeHyeFx" target="_blank" rel="noopener noreferrer">JOIN THE TRAILCOMM DISCORD ↗</a><a href="mailto:trailcommsuport@gmail.com">TRAILCOMMSUPORT@GMAIL.COM ↗</a></div></section>
 </main>
 <footer><strong>TrailComm</strong><span>CONNECTING THE OUTDOORS</span><span>Independent development project · 2026</span></footer>
 <script>
 const toggle=document.getElementById("themeToggle");
 const saved=localStorage.getItem("trailcomm-theme");
-if(saved)document.body.dataset.theme=saved;
+if(saved==="dark"||saved==="light")document.body.dataset.theme=saved;
 toggle.addEventListener("click",()=>{const current=document.body.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");const next=current==="dark"?"light":"dark";document.body.dataset.theme=next;localStorage.setItem("trailcomm-theme",next)});
+const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("visible");observer.unobserve(entry.target)}}),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
 </script>
-</body>
-</html>
+</body></html>
